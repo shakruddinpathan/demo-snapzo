@@ -1,0 +1,18 @@
+.footer { margin-top: 112px; border-top: 1px solid var(--line); }
+
+.footer-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: 28px; padding-bottom: 36px;
+  color: var(--muted); font-size: 13px;
+}
+.footer-inner img { width: auto; height: 26px; }
+
+.footer nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.footer nav a { padding: 10px 12px; border-radius: 8px; }
+.footer nav a:hover { color: var(--text); }
+
+@media (max-width: 640px) {
+  .footer { margin-top: 80px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer nav { justify-content: center; }
+}

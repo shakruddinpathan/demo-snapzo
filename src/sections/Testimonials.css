@@ -1,0 +1,90 @@
+.reviews {
+  display: grid; grid-template-columns: 340px 1fr; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface);
+}
+.reviews > * { min-width: 0; } /* lets the name row scroll instead of widening the card */
+
+/* ---------- Left: title + names (tabs) ---------- */
+.reviews-side { padding: 52px 40px; border-right: 1px solid var(--line); background: var(--surface-2); }
+.reviews-side .section-title { margin-bottom: 32px; font-size: clamp(28px, 2.8vw, 36px); }
+
+.reviews-names { position: relative; display: flex; flex-direction: column; }
+
+.reviews-name {
+  position: relative; min-height: 44px; padding: 14px 0 14px 22px;
+  border: 0; border-top: 1px solid var(--line); background: none;
+  color: var(--muted); font-size: 15px; font-weight: 500; text-align: left;
+  cursor: pointer; transition: color .3s var(--ease);
+}
+.reviews-name:last-child { border-bottom: 1px solid var(--line); }
+.reviews-name:hover { color: var(--text); }
+.reviews-name::before { /* small dot, filled when selected */
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 8px; height: 8px; margin-top: -4px;
+  border: 1px solid currentColor; border-radius: 50%;
+}
+.reviews-name[aria-selected="true"] { color: var(--primary-text); font-weight: 600; }
+.reviews-name[aria-selected="true"]::before { background: currentColor; }
+
+/* ---------- Right: quote + controls ---------- */
+.reviews-main {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  padding: 56px 64px 44px;
+}
+
+.review { animation: review-in .7s var(--ease); }
+.review figure { margin: 0; }
+.review[hidden] { display: none; }
+
+.review-mark { display: block; height: 48px; color: var(--sand); font-family: Georgia, serif; font-size: 96px; line-height: 1; }
+.review blockquote {
+  margin: 0 0 32px;
+  font-family: var(--font-heading); font-size: clamp(19px, 1.8vw, 23px); font-weight: 500;
+  letter-spacing: -0.01em; line-height: 1.6;
+}
+.review figcaption { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+.review-avatar {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  font-family: var(--font-heading); font-size: 17px; font-weight: 700; text-transform: uppercase;
+}
+
+.reviews-controls {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 28px; border-top: 1px solid var(--line);
+}
+.reviews-count { font-family: var(--font-heading); font-size: 15px; font-weight: 700; letter-spacing: .08em; }
+.reviews-count i { padding: 0 4px; color: var(--muted); }
+.reviews-arrows { display: flex; gap: 10px; }
+.reviews-arrow {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text);
+  cursor: pointer; transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.reviews-arrow:hover { border-color: var(--primary); background: var(--primary); color: #fff; }
+
+@keyframes review-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- Responsive: names become a scrollable row of chips ---------- */
+@media (max-width: 1024px) {
+  .reviews { grid-template-columns: 1fr; }
+  .reviews-side { padding: 40px 32px 28px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .reviews-names {
+    flex-direction: row; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    margin: 0 -32px; padding: 0 32px 4px;
+  }
+  .reviews-name,
+  .reviews-name:last-child {
+    flex: none; padding: 10px 16px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  }
+  .reviews-name::before { display: none; }
+  .reviews-name[aria-selected="true"] { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .reviews-main { padding: 40px 32px 32px; }
+}
+
+@media (max-width: 640px) {
+  .reviews-side { padding: 32px 20px 22px; }
+  .reviews-names { margin: 0 -20px; padding: 0 20px 4px; }
+  .reviews-main { padding: 32px 22px 26px; }
+}

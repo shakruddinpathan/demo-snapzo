@@ -1,0 +1,36 @@
+/* Page-wide motion. Plain CSS — no animation library.
+
+   Scroll reveal: elements marked `data-reveal` start slightly lower and transparent.
+   src/hooks/useRevealOnScroll.js adds `.is-visible` when they enter the screen.
+   A stagger is set per element with the --delay custom property. */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Smooth colour cross-fade while the theme is switching (class added for 0.5s by useTheme). */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease !important;
+}
+
+/* Respect the "reduce motion" accessibility setting: show everything, animate nothing. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+}

@@ -1,0 +1,28 @@
+.theme-toggle {
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; color: var(--text);
+  cursor: pointer;
+  transition: background-color .3s var(--ease);
+}
+.theme-toggle:hover { background: var(--surface-2); }
+
+.sun-moon { overflow: visible; }
+.sun-moon .core,
+.sun-moon .bite,
+.sun-moon .rays { transform-box: fill-box; transform-origin: center; }
+
+/* Light (sun): bite parked off to the side, rays visible. */
+.sun-moon .core { transition: transform .6s cubic-bezier(.5, 1.25, .75, 1.25); }
+.sun-moon .bite { transform: translate(6px, -6px); transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+.sun-moon .rays { transition: transform .6s cubic-bezier(.5, 1.5, .75, 1.25), opacity .4s ease; }
+
+/* Dark (moon): core grows, bite moves in, rays spin away. */
+:root[data-theme="dark"] .sun-moon .core { transform: scale(1.6); }
+:root[data-theme="dark"] .sun-moon .bite { transform: none; transition-delay: .15s; }
+:root[data-theme="dark"] .sun-moon .rays { transform: rotate(-35deg) scale(.4); opacity: 0; }
+
+@media (max-width: 640px) {
+  .theme-toggle { width: 40px; height: 40px; }
+}

@@ -1,0 +1,42 @@
+.how { margin-top: 112px; padding-bottom: 112px; background: var(--band); color: #fff; }
+
+/* The line itself doesn't fade; its gold fill grows from the left once revealed. */
+.how-line { height: 1px; margin-bottom: 32px; background: rgb(255 255 255 / .16); }
+.how-line[data-reveal] { opacity: 1; transform: none; }
+.how-line span {
+  display: block; height: 100%; background: var(--sand);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1.6s var(--ease) .2s;
+}
+.how-line.is-visible span { transform: scaleX(1); }
+
+.how-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  margin: 0; padding: 0; list-style: none;
+}
+.how-steps li {
+  padding: 30px 26px; border-radius: var(--radius);
+  border: 1px solid rgb(255 255 255 / .12); background: rgb(255 255 255 / .05);
+}
+
+.how-step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.how-step-icon {
+  display: grid; place-items: center; width: 46px; height: 46px;
+  border: 1px solid var(--sand); border-radius: 50%; color: var(--sand);
+}
+.how-step-number {
+  color: rgb(255 255 255 / .5);
+  font-family: var(--font-heading); font-size: 13px; font-weight: 700; letter-spacing: .12em;
+}
+.how-steps h3 { margin-bottom: 10px; }
+.how-steps p { color: rgb(255 255 255 / .8); font-size: 15px; }
+
+@media (max-width: 1024px) {
+  .how-steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .how { margin-top: 80px; padding-bottom: 80px; }
+  .how-steps { grid-template-columns: 1fr; }
+  .how-line { display: none; }
+}

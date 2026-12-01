@@ -1,0 +1,49 @@
+/* Design tokens: every colour, font and radius used on the site.
+   Components only use these variables, so the dark theme is just a second set of values. */
+
+:root {
+  --bg: #f8f6f1;             /* paper ivory */
+  --surface: #ffffff;
+  --surface-2: #efebe3;
+  --text: #17211c;
+  --muted: #59615c;
+  --line: #e2ddd2;
+
+  --primary: #163d2c;        /* brand green, used as a background (buttons) */
+  --primary-hover: #0e2a1e;
+  --primary-text: #163d2c;   /* brand green, used for text and borders */
+  --band: #163d2c;           /* "How a booking works" background */
+  --sand: #d4b47a;           /* warm accent on green */
+  --ring: #163d2c;           /* keyboard focus outline */
+
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 14px 36px -16px rgb(23 33 28 / .22);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Manrope Variable", "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  color-scheme: light;
+}
+
+/* Dark theme: switched on by the navbar toggle (src/hooks/useTheme.js). */
+:root[data-theme="dark"] {
+  --bg: #0f1311;
+  --surface: #161c19;
+  --surface-2: #1c2421;
+  --text: #edf0eb;
+  --muted: #a4ada7;
+  --line: #2a332f;
+
+  --primary: #1f5a40;
+  --primary-hover: #267050;
+  --primary-text: #8fd1ab;
+  --band: #12291f;
+  --ring: #8fd1ab;
+
+  --shadow: 0 14px 36px -16px rgb(0 0 0 / .6);
+
+  color-scheme: dark;
+}

@@ -1,0 +1,49 @@
+/* --iris is the radius of the open lens. Registering it with @property lets the
+   browser animate it smoothly inside the radial-gradient below. */
+@property --iris {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 101%;
+}
+
+.shutter { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+
+/* Black everywhere except a transparent circle of radius --iris. */
+.shutter-iris {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle, transparent var(--iris), #0a0d0b calc(var(--iris) + .6%));
+}
+
+.shutter-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+/* Viewfinder corners: start pushed outwards and invisible, snap into place on hover. */
+.shutter-corner {
+  position: absolute; width: 22px; height: 22px;
+  border: 2px solid rgb(255 255 255 / .95);
+  opacity: 0;
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / .35));
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2, .9, .3, 1.2);
+}
+.top-left     { top: 14px;    left: 14px;  border-right: 0; border-bottom: 0; border-top-left-radius: 4px;     transform: translate(-8px, -8px); }
+.top-right    { top: 14px;    right: 14px; border-left: 0;  border-bottom: 0; border-top-right-radius: 4px;    transform: translate(8px, -8px); }
+.bottom-left  { bottom: 14px; left: 14px;  border-right: 0; border-top: 0;    border-bottom-left-radius: 4px;  transform: translate(-8px, 8px); }
+.bottom-right { bottom: 14px; right: 14px; border-left: 0;  border-top: 0;    border-bottom-right-radius: 4px; transform: translate(8px, 8px); }
+
+/* Only on devices with a real mouse (no stuck states on phones). */
+@media (hover: hover) {
+  .has-shutter:hover .shutter-corner { opacity: 1; transform: none; }
+  .has-shutter:hover .shutter-iris { animation: shutter-iris .46s cubic-bezier(.65, 0, .35, 1) .2s both; }
+  .has-shutter:hover .shutter-flash { animation: shutter-flash .6s ease-out .5s; }
+}
+
+@keyframes shutter-iris {
+  0%   { --iris: 101%; }  /* open  */
+  45%  { --iris: 0%; }    /* closed */
+  58%  { --iris: 0%; }
+  100% { --iris: 101%; }  /* open again */
+}
+
+@keyframes shutter-flash {
+  from { opacity: .6; }
+  to   { opacity: 0; }
+}
